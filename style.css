@@ -1,0 +1,282 @@
+:root {
+  --bg: #faf8f3;
+  --card: #fff;
+  --fg: #222;
+  --mut: #6b6b6b;
+  --line: #cfc8b8;
+  --acc: #2f6fed;
+  --ok: #1b8a3a;
+  --bad: #c62828;
+  --cell: #fff4cf;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #181a1f;
+    --card: #22252c;
+    --fg: #e8e8e8;
+    --mut: #9aa0a8;
+    --line: #454a55;
+    --acc: #6ea0ff;
+    --ok: #5fd07f;
+    --bad: #ff7b7b;
+    --cell: #3a3420;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #181a1f;
+  --card: #22252c;
+  --fg: #e8e8e8;
+  --mut: #9aa0a8;
+  --line: #454a55;
+  --acc: #6ea0ff;
+  --ok: #5fd07f;
+  --bad: #ff7b7b;
+  --cell: #3a3420;
+  color-scheme: dark;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    15px/1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 0.2rem;
+}
+.wrap {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.sub {
+  color: var(--mut);
+  margin: 0 0 12px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 14px;
+}
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+textarea,
+select,
+input {
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font:
+    14px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+button {
+  background: var(--acc);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+button.sec {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+button.on {
+  outline: 2px solid var(--acc);
+  background: var(--bg);
+  color: var(--fg);
+}
+button.pal {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, monospace;
+}
+button.del {
+  background: transparent;
+  color: var(--bad);
+  border: 1px solid var(--bad);
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.hint {
+  color: var(--mut);
+  font-size: 13px;
+}
+.tabs button {
+  margin-right: 4px;
+}
+.cv {
+  position: relative;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+svg {
+  display: block;
+  touch-action: none;
+  min-width: 760px;
+  height: clamp(430px, 68vh, 950px);
+  width: 100%;
+}
+.nb {
+  fill: var(--card);
+  stroke: var(--mut);
+  stroke-width: 1.5;
+}
+.sl .nb {
+  stroke: var(--acc);
+  stroke-width: 3;
+}
+.nt {
+  fill: var(--fg);
+  font:
+    600 16px ui-monospace,
+    monospace;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.ep {
+  fill: none;
+  stroke: var(--mut);
+  stroke-width: 1.8;
+}
+.se .ep {
+  stroke: var(--acc);
+  stroke-width: 3;
+}
+.el {
+  fill: var(--fg);
+  font:
+    600 14px ui-monospace,
+    monospace;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+.chips button {
+  margin: 2px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+}
+tr.w {
+  cursor: pointer;
+}
+tr.w:hover,
+tr.sel {
+  background: var(--bg);
+}
+.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+.bad {
+  color: var(--bad);
+  font-weight: 600;
+}
+#err {
+  color: var(--bad);
+  white-space: pre-wrap;
+  margin-bottom: 8px;
+}
+.tapewrap {
+  overflow-x: auto;
+  padding: 8px 0;
+}
+.tape,
+.ar {
+  display: inline-flex;
+}
+.c {
+  width: 34px;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    600 17px ui-monospace,
+    monospace;
+}
+.c.h {
+  outline: 3px solid var(--acc);
+  z-index: 1;
+}
+.ar span {
+  width: 36px;
+  text-align: center;
+  color: var(--acc);
+}
+.lab {
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--mut);
+  min-height: 1.4em;
+}
+#ed:fullscreen {
+  background: var(--bg);
+  overflow: auto;
+  padding: 16px;
+  margin: 0;
+  border-radius: 0;
+}
+#ed:fullscreen svg {
+  height: max(400px, calc(100vh - 300px));
+}
+input[type="range"] {
+  flex: 1;
+  min-width: 120px;
+}

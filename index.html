@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Simulador de máquinas de Turing (formato cátedra)</title>
+    <meta
+      name="description"
+      content="Simulador de máquinas de Turing con la notación de la cátedra de Lenguajes Formales: armá máquinas con cajas y flechas, combinalas y probá palabras paso a paso."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Simulador de máquinas de Turing (formato cátedra)</h1>
+      <p class="sub">
+        Armá máquinas con cajas y flechas, combinalas y probá palabras. Termina
+        sobre <b>#</b> = acepta, sobre <b>*</b> = rechaza.
+      </p>
+      <section class="card">
+        <div class="row tabs" id="tabs"></div>
+        <div class="row">
+          Nombre: <input id="mname" size="12" />
+          <button class="del" id="mdel">Borrar máquina</button>
+        </div>
+        <div class="row" id="pal"></div>
+        <div class="row">
+          <button id="tMove" class="sec">☝ Mover</button
+          ><button id="tArrow" class="sec">➜ Flecha</button
+          ><button id="tFull" class="sec">⛶ Pantalla completa</button>
+          <span class="hint"
+            >Teclas: <b>Alt+N</b> (o solo <b>N</b>) nueva caja,
+            <b>doble clic</b> (o Enter con la caja seleccionada) edita el texto,
+            <b>Supr</b> borra. En «Flecha» arrastrá de una caja a otra (o
+            Shift+arrastrar).</span
+          >
+        </div>
+        <div class="row">
+          Alfabeto (separado por espacios): <input id="alpha" size="14" />
+          <span class="hint">el blanco □ siempre está</span>
+        </div>
+        <div class="cv" id="cvw"><svg id="cv"></svg></div>
+        <div id="props" class="row"></div>
+      </section>
+      <div class="grid">
+        <section class="card">
+          <label for="main"><b>Máquina a ejecutar</b></label
+          ><br /><select id="main"></select>
+          <p>
+            <b>Cómo se decide acepta / rechaza</b><br /><select
+              id="conv"
+              style="width: 100%"
+            >
+              <option value="sym">Símbolo final: # acepta, * rechaza</option>
+              <option value="pos">Posición final del cabezal</option></select
+            ><span
+              class="hint"
+              id="convh"
+              style="display: block; margin-top: 4px"
+            ></span>
+          </p>
+          <p>
+            <b>Palabras</b>
+            <span class="hint">(una por línea, ε es la vacía)</span>
+          </p>
+          <textarea id="words" rows="8" spellcheck="false"></textarea>
+          <div class="row"><button id="go">Probar</button></div>
+        </section>
+        <section class="card">
+          <div id="err"></div>
+          <div id="res"><p class="sub">Los resultados aparecen acá.</p></div>
+          <div id="viewer"></div>
+        </section>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
