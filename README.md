@@ -1,4 +1,4 @@
-# Simulador de máquinas de Turing (notación de la cátedra)
+# Simulador de máquinas de Turing 
 
 Editor gráfico para armar, combinar y probar máquinas de Turing usando la notación que se enseña en la materia de **Lenguajes Formales**: máquinas básicas (`D`, `I`, `M^z`, `N`, `D^z`, `I^z`) unidas por flechas en un grafo.
 
